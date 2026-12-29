@@ -46,6 +46,27 @@ export const experiences = [
   },
 ] as const;
 
+export const riderPersonas = [
+  {
+    title: "First-time rider",
+    description:
+      "Curious about quad biking? Discover the desert on a two-hour ride with sandboarding and an oasis stop.",
+    icon: "bike",
+  },
+  {
+    title: "Group trip planner",
+    description:
+      "Plan a shared outing with up to two people per quad, plus sandboarding and a traditional tea break.",
+    icon: "users",
+  },
+  {
+    title: "Scenery seeker",
+    description:
+      "Take in open desert landscapes, panoramic viewpoints, and a pause at the oasis.",
+    icon: "mountain",
+  },
+] as const;
+
 export const adventureSteps = [
   ["Welcome & quad preparation", "settings"],
   ["Start the quad adventure", "bike"],

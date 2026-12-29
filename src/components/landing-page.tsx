@@ -42,6 +42,7 @@ import {
   menuCategories,
   packageInclusions,
   reasonsToRide,
+  riderPersonas,
   restaurantImages,
 } from "@/data/site-content";
 import { translate as translateCopy } from "@/data/translations";
@@ -1044,24 +1045,35 @@ export default function LandingPage() {
         </section>
 
         <section
-          aria-labelledby="testimonials-title"
+          aria-labelledby="personas-title"
           className="section testimonials-section"
           id="testimonials"
         >
           <div className="container">
             <SectionHeading
               centered
-              eyebrow={t("Guest stories")}
-              id="testimonials-title"
-              title={t("What riders say")}
+              eyebrow={t("Rider personas")}
+              id="personas-title"
+              title={t("Find your desert adventure style")}
             />
-            <div className="review-note">
+            <div className="persona-disclaimer">
               <ShieldCheck aria-hidden="true" size={30} />
               <p>
                 {t(
-                  "We don’t publish placeholder reviews. Guest stories will appear here when shared with permission.",
+                  "These illustrative rider profiles are not customer reviews. Real guest stories will appear here only when shared with permission.",
                 )}
               </p>
+            </div>
+            <div className="persona-grid">
+              {riderPersonas.map((persona) => (
+                <article className="persona-card" key={persona.title}>
+                  <span className="persona-card-icon">
+                    <Icon name={persona.icon} size={22} />
+                  </span>
+                  <h3>{t(persona.title)}</h3>
+                  <p>{t(persona.description)}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -1163,7 +1175,6 @@ export default function LandingPage() {
                   {t(siteConfig.location)}
                 </a>
               </p>
-              <p>{t(siteConfig.hours)}</p>
               <div className="footer-socials">
                 <a href={whatsappHref} rel="noreferrer" target="_blank">
                   <MessageCircle aria-hidden="true" size={17} />
@@ -1172,10 +1183,6 @@ export default function LandingPage() {
                 <a href={siteConfig.instagram} rel="noreferrer" target="_blank">
                   <Camera aria-hidden="true" size={17} />
                   Instagram
-                </a>
-                <a href={siteConfig.facebook} rel="noreferrer" target="_blank">
-                  <Users aria-hidden="true" size={17} />
-                  Facebook
                 </a>
               </div>
             </div>
